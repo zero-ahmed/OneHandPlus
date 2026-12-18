@@ -1,0 +1,66 @@
+{
+  "minVersion": "0.1",
+  "class": "DepictionTabView",
+  "tintColor": "#0A84FF",
+  "headerImage": "",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "OneHandPlus v1.0.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "A Samsung **One Hand Operation+** inspired gesture sidebar and Quick Tools overlay for **iOS 14–16+ (Rootful & Rootless, arm64 & arm64e)**.\n\n### Features\n- **Right Edge Gesture Handle**: Captures edge swipes cleanly across iOS and third-party apps.\n- **3-Direction Short & Long Swipes**: Straight Left, Diagonal Up, Diagonal Down, plus optional Easy Mode.\n- **Seamless Teardrop Indicator**: Morphs smoothly out of the edge handle with rounded corners and action label preview above your finger.\n- **Adaptive Handle Colors**: Custom color picker, **High Contrast** live color inversion, **Auto B/W** lightweight 15fps adaptation, **AMOLED** transparent mode, and double-tap lock color.\n- **Quick Tools & Actions**: True Home button simulation, App Switcher, Previous App, Screenshot, Flashlight, Rotation Lock, Control Center, Lock Screen, Volume/Media, and **per-gesture Custom App Launcher**.\n- **Move & Edit Mode**: Long-pull inwards to reposition vertically."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "1.0.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Compatibility",
+          "text": "iOS 14.0+ (Rootful & Rootless)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architectures",
+          "text": "arm64, arm64e"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Author",
+          "text": "zeroahmed"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Source Code on GitHub",
+          "action": "https://github.com/zero-ahmed/OneHandPlus"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Initial public release for Rootful (`iphoneos-arm`) and Rootless (`iphoneos-arm64`) jailbreaks with Sileo & Zebra support."
+        }
+      ]
+    }
+  ]
+}

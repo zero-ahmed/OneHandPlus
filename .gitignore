@@ -1,0 +1,7 @@
+.theos/
+packages/
+obj/
+*.deb
+*.o
+.DS_Store
+icon.svg

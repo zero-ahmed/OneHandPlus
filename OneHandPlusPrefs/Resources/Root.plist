@@ -1,0 +1,1075 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Master &amp; Handle</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enable OneHandPlus</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>rightHandleEnabled</string>
+			<key>label</key>
+			<string>Right Handle</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>hideOnKeyboard</string>
+			<key>label</key>
+			<string>Hide Handle When Keyboard Shown</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>amoledMode</string>
+			<key>label</key>
+			<string>AMOLED Mode (Hide Idle Sidebar)</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>easyMode</string>
+			<key>label</key>
+			<string>Easy Mode (Single Short-Swipe Action)</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>doubleTapLockEnabled</string>
+			<key>label</key>
+			<string>Double-Tap Handle to Lock</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Right Handle Gestures</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>3</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightShortStraight</string>
+			<key>label</key>
+			<string>Straight Left (←)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Quick Tools</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>4</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightShortUp</string>
+			<key>label</key>
+			<string>Diagonal Up (↖)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Quick Tools</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>6</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightShortDown</string>
+			<key>label</key>
+			<string>Diagonal Down (↙)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Quick Tools</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>2</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightLongStraight</string>
+			<key>label</key>
+			<string>Long Straight Left (⟵)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Quick Tools</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>5</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightLongUp</string>
+			<key>label</key>
+			<string>Long Diagonal Up (↖)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Quick Tools</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>7</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightLongDown</string>
+			<key>label</key>
+			<string>Long Diagonal Down (↙)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Quick Tools</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Choose which installed app opens when a gesture is set to Launch Custom App.</string>
+			<key>label</key>
+			<string>Custom Apps (Per Gesture)</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickAppForGesture:</string>
+			<key>appKey</key>
+			<string>rightShortStraightApp</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>App: Straight Left (←)</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickAppForGesture:</string>
+			<key>appKey</key>
+			<string>rightShortUpApp</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>App: Diagonal Up (↖)</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickAppForGesture:</string>
+			<key>appKey</key>
+			<string>rightShortDownApp</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>App: Diagonal Down (↙)</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickAppForGesture:</string>
+			<key>appKey</key>
+			<string>rightLongStraightApp</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>App: Long Straight Left (⟵)</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickAppForGesture:</string>
+			<key>appKey</key>
+			<string>rightLongUpApp</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>App: Long Diagonal Up (↖)</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickAppForGesture:</string>
+			<key>appKey</key>
+			<string>rightLongDownApp</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>App: Long Diagonal Down (↙)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Customize the 8 buttons inside the Quick Tools floating popup.</string>
+			<key>label</key>
+			<string>Quick Tools Options</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>9</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool0</string>
+			<key>label</key>
+			<string>Slot 1</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>8</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool1</string>
+			<key>label</key>
+			<string>Slot 2</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>10</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool2</string>
+			<key>label</key>
+			<string>Slot 3</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>11</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool3</string>
+			<key>label</key>
+			<string>Slot 4</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>14</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool4</string>
+			<key>label</key>
+			<string>Slot 5</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>13</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool5</string>
+			<key>label</key>
+			<string>Slot 6</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>12</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool6</string>
+			<key>label</key>
+			<string>Slot 7</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>3</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>quickTool7</string>
+			<key>label</key>
+			<string>Slot 8</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Previous App</string>
+				<string>Notification Center</string>
+				<string>Control Center</string>
+				<string>Reachability</string>
+				<string>Screenshot</string>
+				<string>Lock Screen</string>
+				<string>Flashlight</string>
+				<string>Rotation Lock</string>
+				<string>Play / Pause</string>
+				<string>Volume Up</string>
+				<string>Volume Down</string>
+				<string>Launch Custom App</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>12</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>15</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>To move the handle: pull inward and hold for 5 seconds until the bar turns yellow, drag up or down to reposition, then double-tap the bar to save.</string>
+			<key>label</key>
+			<string>Appearance</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>accentStyle</string>
+			<key>label</key>
+			<string>Teardrop Color</string>
+			<key>validTitles</key>
+			<array>
+				<string>Pixel Blue</string>
+				<string>Dark</string>
+				<string>Light</string>
+				<string>Teal</string>
+				<string>Lavender</string>
+				<string>High Contrast (Heavier)</string>
+				<string>Custom Color</string>
+				<string>Auto B/W (Lighter)</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>pickCustomColor</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Pick Custom Color (Spectrum / HSB)</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>lockedColorStyle</string>
+			<key>label</key>
+			<string>Locked Handle Color</string>
+			<key>validTitles</key>
+			<array>
+				<string>Negative (Inverted)</string>
+				<string>Red</string>
+				<string>Amber</string>
+				<string>Gray</string>
+				<string>White</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Haptics &amp; Feedback</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>hapticsEnabled</string>
+			<key>label</key>
+			<string>Enable Taptic Haptics</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.zeroahmed.onehandplus/reloadPrefs</string>
+			<key>cell</key>
+			<string>PSSegmentCell</string>
+			<key>default</key>
+			<integer>1</integer>
+			<key>defaults</key>
+			<string>com.zeroahmed.onehandplus</string>
+			<key>key</key>
+			<string>hapticStrength</string>
+			<key>validTitles</key>
+			<array>
+				<string>Light</string>
+				<string>Medium</string>
+				<string>Rigid</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Actions</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>respring</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Respring</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>resetSettings</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Reset All Settings</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>OneHandPlus</string>
+</dict>
+</plist>
