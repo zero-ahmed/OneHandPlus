@@ -1,4 +1,5 @@
 #import "OHORootListController.h"
+#import "../OHOCompat.h"
 #import <Preferences/PSSpecifier.h>
 #import <objc/runtime.h>
 #import <rootless.h>
@@ -38,8 +39,15 @@ static NSString *const kOHOReloadNotification = @"com.zeroahmed.onehandplus/relo
 
     UISearchController *search = [[UISearchController alloc] initWithSearchResultsController:nil];
     search.searchResultsUpdater = self;
-    search.obscuresBackgroundDuringPresentation = NO;
-    self.navigationItem.searchController = search;
+    if (@available(iOS 9.1, *)) {
+        search.obscuresBackgroundDuringPresentation = NO;
+    }
+    if (@available(iOS 11.0, *)) {
+        self.navigationItem.searchController = search;
+    } else {
+        [search.searchBar sizeToFit];
+        self.tableView.tableHeaderView = search.searchBar;
+    }
     self.definesPresentationContext = YES;
 
     NSMutableArray *list = [NSMutableArray array];
@@ -86,7 +94,7 @@ static NSString *const kOHOReloadNotification = @"com.zeroahmed.onehandplus/relo
     NSString *bid = item[@"bundleID"];
     cell.textLabel.text = item[@"name"];
     cell.detailTextLabel.text = bid;
-    cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
+    cell.detailTextLabel.textColor = OHOColorSecondaryLabel();
     if ([UIImage respondsToSelector:@selector(_applicationIconImageForBundleIdentifier:format:scale:)]) {
         cell.imageView.image = [UIImage _applicationIconImageForBundleIdentifier:bid format:0 scale:[UIScreen mainScreen].scale];
     }
@@ -134,7 +142,11 @@ static NSString *const kOHOReloadNotification = @"com.zeroahmed.onehandplus/relo
 - (void)pickAppForGesture:(PSSpecifier *)specifier {
     NSString *key = specifier.properties[@"appKey"] ?: @"customAppBundleID";
     NSUserDefaults *prefs = [[NSUserDefaults alloc] initWithSuiteName:kOHOPrefsSuite];
-    OHOAppPickerController *picker = [[OHOAppPickerController alloc] initWithStyle:UITableViewStyleInsetGrouped];
+    UITableViewStyle style = UITableViewStyleGrouped;
+    if (@available(iOS 13.0, *)) {
+        style = UITableViewStyleInsetGrouped;
+    }
+    OHOAppPickerController *picker = [[OHOAppPickerController alloc] initWithStyle:style];
     picker.prefKey = key;
     picker.selectedBundleID = [prefs stringForKey:key];
     __weak typeof(self) weakSelf = self;
@@ -166,6 +178,40 @@ static NSString *const kOHOReloadNotification = @"com.zeroahmed.onehandplus/relo
                                                 blue:(val & 0xFF) / 255.0
                                                alpha:1.0];
         [self presentViewController:picker animated:YES completion:nil];
+    } else {
+        UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Teardrop Color"
+                                                                    message:@"Choose a preset accent color"
+                                                             preferredStyle:UIAlertControllerStyleActionSheet];
+        NSDictionary *presets = @{
+            @"Blue": @"#0B57D0",
+            @"Red": @"#FF3B30",
+            @"Orange": @"#FF9500",
+            @"Yellow": @"#FFCC00",
+            @"Green": @"#34C759",
+            @"Purple": @"#AF52DE",
+            @"Pink": @"#FF2D55",
+            @"White": @"#FFFFFF",
+            @"Black": @"#000000"
+        };
+        for (NSString *name in [presets.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
+            NSString *hex = presets[name];
+            [ac addAction:[UIAlertAction actionWithTitle:name style:UIAlertActionStyleDefault handler:^(UIAlertAction *a) {
+                NSUserDefaults *prefs = [[NSUserDefaults alloc] initWithSuiteName:kOHOPrefsSuite];
+                [prefs setObject:hex forKey:@"customAccentHex"];
+                [prefs setInteger:6 forKey:@"accentStyle"];
+                [prefs synchronize];
+                CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                                                     (__bridge CFStringRef)kOHOReloadNotification,
+                                                     NULL, NULL, YES);
+                [self reloadSpecifiers];
+            }]];
+        }
+        [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        if (ac.popoverPresentationController) {
+            ac.popoverPresentationController.sourceView = self.view;
+            ac.popoverPresentationController.sourceRect = CGRectMake(self.view.bounds.size.width / 2.0, self.view.bounds.size.height / 2.0, 1, 1);
+        }
+        [self presentViewController:ac animated:YES completion:nil];
     }
 }
 

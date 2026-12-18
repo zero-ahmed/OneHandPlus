@@ -1,6 +1,6 @@
 # OneHandPlus
 
-A Samsung **One Hand Operation+** inspired gesture sidebar and Quick Tools overlay tweak for jailbroken iOS (**iOS 14 – 16+**, **Rootful & Rootless**, `arm64` & `arm64e`).
+A Samsung **One Hand Operation+** inspired gesture sidebar and Quick Tools overlay tweak for jailbroken iOS (**iOS 9.0 – 16+**, 64-bit `arm64` / `arm64e`, **Rootful & Rootless**).
 
 ## Features
 - **Edge Gesture Handle**: Right-edge transparent capture bar so system/app back-swipes don't steal your gesture.

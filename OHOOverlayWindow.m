@@ -1,4 +1,5 @@
 #import "OHOOverlayWindow.h"
+#import "OHOCompat.h"
 
 @implementation OHOConfig
 @end
@@ -95,9 +96,9 @@
 @property (nonatomic, copy) NSString *activeFrontBundleID;
 
 // Haptics
-@property (nonatomic, strong) UIImpactFeedbackGenerator *shortImpact;
-@property (nonatomic, strong) UIImpactFeedbackGenerator *longImpact;
-@property (nonatomic, strong) UIImpactFeedbackGenerator *cancelImpact;
+@property (nonatomic, strong) id shortImpact;
+@property (nonatomic, strong) id longImpact;
+@property (nonatomic, strong) id cancelImpact;
 @end
 
 @implementation OHOOverlayWindow
@@ -262,8 +263,22 @@
                            alpha:0.95];
 }
 
+- (BOOL)isDarkAppearance {
+    if (@available(iOS 12.0, *)) {
+        return (self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark);
+    }
+    return NO;
+}
+
+- (CGRect)activeScreenBounds {
+    if (@available(iOS 13.0, *)) {
+        if (self.windowScene) return self.windowScene.coordinateSpace.bounds;
+    }
+    return [UIScreen mainScreen].bounds;
+}
+
 - (UIColor *)accentColor {
-    BOOL isDark = (self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark);
+    BOOL isDark = [self isDarkAppearance];
     switch (self.config.accentStyle) {
         case 1: return [UIColor colorWithWhite:0.15 alpha:0.94];
         case 2: return [UIColor colorWithWhite:0.95 alpha:0.94];
@@ -279,7 +294,7 @@
 }
 
 - (UIColor *)onAccentColor {
-    BOOL isDark = (self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark);
+    BOOL isDark = [self isDarkAppearance];
     if (self.config.accentStyle == 5 || self.config.accentStyle == 7) {
         // Light UI -> dark/black inverted bar -> white icon; Dark UI -> light/white inverted bar -> black icon
         return isDark ? [UIColor blackColor] : [UIColor whiteColor];
@@ -296,27 +311,33 @@
 }
 
 - (void)prepareHaptics {
-    UIImpactFeedbackStyle shortStyle = UIImpactFeedbackStyleLight;
-    UIImpactFeedbackStyle longStyle = UIImpactFeedbackStyleMedium;
-    if (self.config.hapticStrength == 1) {
-        shortStyle = UIImpactFeedbackStyleMedium;
-        longStyle = UIImpactFeedbackStyleHeavy;
-    } else if (self.config.hapticStrength == 2) {
-        shortStyle = UIImpactFeedbackStyleMedium;
-        if (@available(iOS 13.0, *)) {
-            longStyle = UIImpactFeedbackStyleRigid;
-        } else {
+    if (@available(iOS 10.0, *)) {
+        UIImpactFeedbackStyle shortStyle = UIImpactFeedbackStyleLight;
+        UIImpactFeedbackStyle longStyle = UIImpactFeedbackStyleMedium;
+        if (self.config.hapticStrength == 1) {
+            shortStyle = UIImpactFeedbackStyleMedium;
             longStyle = UIImpactFeedbackStyleHeavy;
+        } else if (self.config.hapticStrength == 2) {
+            shortStyle = UIImpactFeedbackStyleMedium;
+            if (@available(iOS 13.0, *)) {
+                longStyle = UIImpactFeedbackStyleRigid;
+            } else {
+                longStyle = UIImpactFeedbackStyleHeavy;
+            }
         }
+        _shortImpact = [[UIImpactFeedbackGenerator alloc] initWithStyle:shortStyle];
+        _longImpact = [[UIImpactFeedbackGenerator alloc] initWithStyle:longStyle];
+        _cancelImpact = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
+    } else {
+        _shortImpact = nil;
+        _longImpact = nil;
+        _cancelImpact = nil;
     }
-    _shortImpact = [[UIImpactFeedbackGenerator alloc] initWithStyle:shortStyle];
-    _longImpact = [[UIImpactFeedbackGenerator alloc] initWithStyle:longStyle];
-    _cancelImpact = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
 }
 
 - (void)attachToActiveSceneIfNeeded {
-    if (self.windowScene) return;
     if (@available(iOS 13.0, *)) {
+        if (self.windowScene) return;
         for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
             if ([scene isKindOfClass:[UIWindowScene class]]) {
                 self.windowScene = (UIWindowScene *)scene;
@@ -385,8 +406,8 @@
     [prefs setDouble:self.config.handlePosition forKey:@"handlePosition"];
     [prefs synchronize];
     if (self.config.hapticsEnabled) {
-        [self.longImpact prepare];
-        [self.longImpact impactOccurredWithIntensity:1.0];
+        OHOPrepareImpact(self.longImpact);
+        OHOFireImpact(self.longImpact, 1.0);
     }
     [self updatePillAppearance];
 }
@@ -399,10 +420,10 @@
     if (!self.config.doubleTapLockEnabled) return;
     self.handleLocked = !self.handleLocked;
     if (self.config.hapticsEnabled) {
-        [self.shortImpact prepare];
-        [self.shortImpact impactOccurredWithIntensity:0.9];
+        OHOPrepareImpact(self.shortImpact);
+        OHOFireImpact(self.shortImpact, 0.9);
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.07 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            [self.shortImpact impactOccurredWithIntensity:0.6];
+            OHOFireImpact(self.shortImpact, 0.6);
         });
     }
     [self updatePillAppearance];
@@ -433,9 +454,11 @@
     UIDeviceOrientation devOrient = [UIDevice currentDevice].orientation;
     if (UIDeviceOrientationIsLandscape(devOrient)) return YES;
     if (UIDeviceOrientationIsPortrait(devOrient)) return NO;
-    CGRect bounds = self.windowScene ? self.windowScene.coordinateSpace.bounds : [UIScreen mainScreen].bounds;
-    if (self.windowScene && UIInterfaceOrientationIsLandscape(self.windowScene.interfaceOrientation)) {
-        return YES;
+    CGRect bounds = [self activeScreenBounds];
+    if (@available(iOS 13.0, *)) {
+        if (self.windowScene && UIInterfaceOrientationIsLandscape(self.windowScene.interfaceOrientation)) {
+            return YES;
+        }
     }
     return bounds.size.width > bounds.size.height;
 }
@@ -456,7 +479,7 @@
     [OHOActionExecutor sharedExecutor].customAppBundleID = config.customAppBundleID;
     [self prepareHaptics];
 
-    CGRect bounds = self.windowScene ? self.windowScene.coordinateSpace.bounds : [UIScreen mainScreen].bounds;
+    CGRect bounds = [self activeScreenBounds];
     self.frame = bounds;
     CGFloat h = fmax(60.0, fmin(300.0, config.handleHeight));
     CGFloat w = fmax(14.0, fmin(56.0, config.handleWidth));
@@ -566,10 +589,10 @@
     self.repositioningMode = YES;
     [self hideTeardrop];
     if (self.config.hapticsEnabled) {
-        [self.longImpact prepare];
-        [self.longImpact impactOccurredWithIntensity:1.0];
+        OHOPrepareImpact(self.longImpact);
+        OHOFireImpact(self.longImpact, 1.0);
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.08 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            [self.longImpact impactOccurredWithIntensity:1.0];
+            OHOFireImpact(self.longImpact, 1.0);
         });
     }
     [self updatePillAppearance];
@@ -584,9 +607,9 @@
     self.crossedLong = NO;
     self.activeAction = OHOActionNone;
     [self cancelHoldTimer];
-    [self.shortImpact prepare];
-    [self.longImpact prepare];
-    [self.cancelImpact prepare];
+    OHOPrepareImpact(self.shortImpact);
+    OHOPrepareImpact(self.longImpact);
+    OHOPrepareImpact(self.cancelImpact);
 }
 
 - (void)handleTouchMovedAt:(CGPoint)loc isRight:(BOOL)isRight {
@@ -623,16 +646,16 @@
         if (nowLong && !self.crossedLong) {
             self.crossedLong = YES;
             self.crossedShort = YES;
-            [self.longImpact impactOccurred];
+            OHOFireImpact(self.longImpact, 1.0);
         } else if (!nowLong && self.crossedLong) {
             self.crossedLong = NO;
-            [self.shortImpact impactOccurredWithIntensity:0.75];
+            OHOFireImpact(self.shortImpact, 0.75);
         } else if (nowShort && !self.crossedShort) {
             self.crossedShort = YES;
-            [self.shortImpact impactOccurred];
+            OHOFireImpact(self.shortImpact, 1.0);
         } else if (!nowShort && self.crossedShort) {
             self.crossedShort = NO;
-            [self.cancelImpact impactOccurredWithIntensity:0.6];
+            OHOFireImpact(self.cancelImpact, 0.6);
         }
     } else {
         self.crossedLong = nowLong;
@@ -843,7 +866,7 @@
         tap.delegate = self;
         [self.quickToolsBackdrop addGestureRecognizer:tap];
 
-        UIBlurEffect *blur = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemChromeMaterial];
+        UIBlurEffect *blur = OHOChromeBlurEffect();
         self.quickToolsCard = [[UIVisualEffectView alloc] initWithEffect:blur];
         self.quickToolsCard.layer.cornerRadius = 24.0;
         self.quickToolsCard.layer.masksToBounds = YES;
@@ -879,8 +902,11 @@
         if (@available(iOS 13.0, *)) {
             UIImageSymbolConfiguration *cfg = [UIImageSymbolConfiguration configurationWithPointSize:18 weight:UIImageSymbolWeightMedium];
             [btn setImage:[UIImage systemImageNamed:[OHOActionExecutor symbolNameForAction:act] withConfiguration:cfg] forState:UIControlStateNormal];
+        } else {
+            [btn setTitle:OHOFallbackGlyph([OHOActionExecutor symbolNameForAction:act]) forState:UIControlStateNormal];
+            btn.titleLabel.font = [UIFont systemFontOfSize:20 weight:UIFontWeightMedium];
         }
-        btn.tintColor = [UIColor labelColor];
+        btn.tintColor = OHOColorLabel();
         [btn addTarget:self action:@selector(quickToolTapped:) forControlEvents:UIControlEventTouchUpInside];
         [self.quickToolsCard.contentView addSubview:btn];
     }
@@ -917,7 +943,7 @@
 }
 
 - (void)quickToolTapped:(UIButton *)sender {
-    [self.shortImpact impactOccurred];
+    OHOFireImpact(self.shortImpact, 1.0);
     OHOActionType act = (OHOActionType)sender.tag;
     if (act == OHOActionScreenshot) {
         self.quickToolsBackdrop.alpha = 0.0;

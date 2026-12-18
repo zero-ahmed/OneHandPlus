@@ -1,12 +1,12 @@
 Package: com.zeroahmed.onehandplus
 Name: OneHandPlus
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm64
-Description: Samsung One Hand Operation+ & Quick Tools sidebar for iOS (rootful & rootless): customizable edge handle, short/long 3-way gestures, adaptive seamless teardrop indicator, High Contrast & Auto B/W edge color modes, double-tap lock, per-gesture custom app launch, and Quick Tools popup.
+Description: Samsung One Hand Operation+ & Quick Tools sidebar for iOS 9–16+ (64-bit arm64/arm64e, rootful & rootless): customizable edge handle, short/long 3-way gestures, adaptive seamless teardrop indicator, High Contrast & Auto B/W edge color modes, double-tap lock, per-gesture custom app launch, and Quick Tools popup.
 Maintainer: zeroahmed
 Author: zeroahmed
 Section: Tweaks
-Depends: mobilesubstrate (>= 0.9.5000) | ellekit, preferenceloader, firmware (>= 14.0)
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit, preferenceloader, firmware (>= 9.0)
 Icon: https://raw.githubusercontent.com/zero-ahmed/OneHandPlus/main/icon.png
 SileoDepiction: https://raw.githubusercontent.com/zero-ahmed/OneHandPlus/main/depiction.json
 Depiction: https://github.com/zero-ahmed/OneHandPlus
