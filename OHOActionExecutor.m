@@ -235,6 +235,31 @@
                 break;
             }
             case OHOActionFlashlight: {
+                Class fcCls = objc_getClass("SBUIFlashlightController");
+                if (fcCls && [fcCls respondsToSelector:@selector(sharedInstance)]) {
+                    id fc = ((id (*)(id, SEL))[fcCls methodForSelector:@selector(sharedInstance)])(fcCls, @selector(sharedInstance));
+                    SEL levelSel = NSSelectorFromString(@"level");
+                    SEL onSel = NSSelectorFromString(@"turnPowerOn");
+                    SEL offSel = NSSelectorFromString(@"turnPowerOff");
+                    SEL setLevelSel = NSSelectorFromString(@"setLevel:");
+                    if (fc && [fc respondsToSelector:levelSel]) {
+                        NSUInteger lvl = ((NSUInteger (*)(id, SEL))[fc methodForSelector:levelSel])(fc, levelSel);
+                        if (lvl > 0) {
+                            if ([fc respondsToSelector:offSel]) {
+                                ((void (*)(id, SEL))[fc methodForSelector:offSel])(fc, offSel);
+                            } else if ([fc respondsToSelector:setLevelSel]) {
+                                ((void (*)(id, SEL, NSUInteger))[fc methodForSelector:setLevelSel])(fc, setLevelSel, 0);
+                            }
+                        } else {
+                            if ([fc respondsToSelector:onSel]) {
+                                ((void (*)(id, SEL))[fc methodForSelector:onSel])(fc, onSel);
+                            } else if ([fc respondsToSelector:setLevelSel]) {
+                                ((void (*)(id, SEL, NSUInteger))[fc methodForSelector:setLevelSel])(fc, setLevelSel, 1);
+                            }
+                        }
+                        break;
+                    }
+                }
                 AVCaptureDevice *device = [AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo];
                 if (device && [device hasTorch]) {
                     if ([device lockForConfiguration:nil]) {

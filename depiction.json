@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "OneHandPlus v1.0.1",
+          "title": "OneHandPlus v1.0.2",
           "useBoldText": true
         },
         {
@@ -23,7 +23,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.0.1"
+          "text": "1.0.2"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,15 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.2",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Fixed flashlight toggle so it uses `SBUIFlashlightController` instead of locking `AVCaptureDevice` directly — Control Center / Quick Settings can now toggle the torch off cleanly."
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "1.0.1",
